@@ -62,9 +62,7 @@ class AudioPlayerActivity : AppCompatActivity() {
 
         viewModel.track.observe(this, ::initializeTrackElements)
         viewModel.state.observe(this, ::renderState)
-        viewModel.currentPosition.observe(this) {
-            binding.currentTrackTime.text = it
-        }
+
         viewModel.message.observe(this) {
             Toast.makeText(this, it, Toast.LENGTH_LONG).show()
         }
@@ -116,18 +114,19 @@ class AudioPlayerActivity : AppCompatActivity() {
     }
 
     private fun renderState(state: AudioPlayerUiState) {
+        binding.currentTrackTime.text = state.currentPosition
         when (state) {
-            AudioPlayerUiState.NotReady -> {
+            is AudioPlayerUiState.NotReady -> {
                 binding.playButton.isEnabled = false
                 binding.playButton.setImageResource(R.drawable.ic_track_play_button)
             }
 
-            AudioPlayerUiState.Playing -> {
+            is AudioPlayerUiState.Playing -> {
                 binding.playButton.isEnabled = true
                 binding.playButton.setImageResource(R.drawable.ic_track_pause_button)
             }
 
-            AudioPlayerUiState.Stopped -> {
+            is AudioPlayerUiState.Stopped -> {
                 binding.playButton.isEnabled = true
                 binding.playButton.setImageResource(R.drawable.ic_track_play_button)
             }

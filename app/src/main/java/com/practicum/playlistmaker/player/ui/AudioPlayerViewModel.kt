@@ -27,7 +27,6 @@ class AudioPlayerViewModel(
     companion object {
         private val DELAY_UPDATE_CURRENT_POSITION = 200.milliseconds
         private const val DEFAULT_CURRENT_POSITION = "00:00"
-
         fun getFactory(
             track: TrackUi,
             audioPlayer: AudioPlayerInteractor
@@ -37,19 +36,18 @@ class AudioPlayerViewModel(
             }
         }
     }
-
+    //Предлагаю _track оставить отдельно, потому что он загружается один раз при старте активити
+    // (или пересоздании) и не меняется при изменении состояния проигрывания.
     private val _track = MutableLiveData<TrackUi>(initTrack)
     val track: LiveData<TrackUi> get() = _track
 
-    private val _state = MutableLiveData(AudioPlayerUiState.NotReady)
+    private var currentPosition: String = DEFAULT_CURRENT_POSITION
+    private val _state: MutableLiveData<AudioPlayerUiState> =
+        MutableLiveData(AudioPlayerUiState.NotReady(currentPosition))
     val state: LiveData<AudioPlayerUiState> get() = _state
 
     private val _message = SingleLiveEvent<String>()
     val message: LiveData<String> get() = _message
-
-    private val _currentPosition =
-        MutableLiveData(DEFAULT_CURRENT_POSITION)
-    val currentPosition: LiveData<String> get() = _currentPosition
 
     private var jobUpdateCurrentPosition: Job? = null
 
@@ -57,11 +55,11 @@ class AudioPlayerViewModel(
         audioPlayerInteractor.preparePlayer(
             url = initTrack.previewUrl,
             readyListener = {
-                _state.postValue(AudioPlayerUiState.Stopped)
+                _state.postValue(AudioPlayerUiState.Stopped(currentPosition))
             },
             errorListener =
                 { what, extra ->
-                    _state.postValue(AudioPlayerUiState.NotReady)
+                    _state.postValue(AudioPlayerUiState.NotReady(currentPosition))
                     _message.postValue("Error media player, what $what, extra $extra")
                 },
         )
@@ -75,23 +73,22 @@ class AudioPlayerViewModel(
 
     fun playback() {
         when (state.value) {
-            AudioPlayerUiState.Playing -> pause()
-            AudioPlayerUiState.Stopped -> play()
-            AudioPlayerUiState.NotReady -> return
-            null -> return
+            is AudioPlayerUiState.Playing -> pause()
+            is AudioPlayerUiState.Stopped -> play()
+            is AudioPlayerUiState.NotReady, null -> return
         }
     }
 
     fun play() {
         if (audioPlayerInteractor.play()) {
-            _state.value = AudioPlayerUiState.Playing
+            _state.value = AudioPlayerUiState.Playing(currentPosition)
             startUpdateCurrentPosition()
         }
     }
 
     fun pause() {
         if (audioPlayerInteractor.pause()) {
-            _state.value = AudioPlayerUiState.Stopped
+            _state.value = AudioPlayerUiState.Stopped(currentPosition)
             stopUpdateCurrentPosition()
         }
     }
@@ -103,10 +100,11 @@ class AudioPlayerViewModel(
     fun startUpdateCurrentPosition() {
         stopUpdateCurrentPosition()
         jobUpdateCurrentPosition = viewModelScope.launch {
-            while (state.value == AudioPlayerUiState.Playing) {
+            while (state.value is AudioPlayerUiState.Playing) {
                 val currentMs = audioPlayerInteractor.getCurrentPosition()
                 if (currentMs < 0) break
-                _currentPosition.value = formatCurrentPosition(currentMs)
+                currentPosition = formatCurrentPosition(currentMs)
+                _state.value = AudioPlayerUiState.Playing(currentPosition)
                 delay(DELAY_UPDATE_CURRENT_POSITION)
             }
         }

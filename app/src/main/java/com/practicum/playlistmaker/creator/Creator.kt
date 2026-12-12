@@ -1,6 +1,7 @@
 package com.practicum.playlistmaker.creator
 
 import android.content.Context
+import android.media.MediaPlayer
 import com.practicum.playlistmaker.player.data.AudioPlayerImpl
 import com.practicum.playlistmaker.search.data.RetrofitItunesImpl
 import com.practicum.playlistmaker.core.data.DarkThemeRepositoryImpl
@@ -75,6 +76,6 @@ object Creator {
     fun provideAudioPlayerInteractor(): AudioPlayerInteractor =
         AudioPlayerInteractorImpl(provideAudioPlayer())
 
-    private fun provideAudioPlayer(): AudioPlayer = AudioPlayerImpl()
+    private fun provideAudioPlayer(): AudioPlayer = AudioPlayerImpl(MediaPlayer())
 
 }

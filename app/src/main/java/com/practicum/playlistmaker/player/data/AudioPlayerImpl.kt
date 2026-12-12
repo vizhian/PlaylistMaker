@@ -3,8 +3,7 @@ package com.practicum.playlistmaker.player.data
 import android.media.MediaPlayer
 import com.practicum.playlistmaker.player.domain.AudioPlayer
 
-class AudioPlayerImpl : AudioPlayer {
-    private val player = MediaPlayer()
+class AudioPlayerImpl(private val player: MediaPlayer) : AudioPlayer {
     private var state = State.DEFAULT
 
     override fun preparePlayer(
