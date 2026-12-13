@@ -20,7 +20,7 @@ import java.util.TimeZone
 import kotlin.time.Duration.Companion.milliseconds
 
 class AudioPlayerViewModel(
-    initTrack: TrackUi,
+    val track: TrackUi,
     private val audioPlayerInteractor: AudioPlayerInteractor
 ) : ViewModel() {
 
@@ -36,10 +36,6 @@ class AudioPlayerViewModel(
             }
         }
     }
-    //Предлагаю _track оставить отдельно, потому что он загружается один раз при старте активити
-    // (или пересоздании) и не меняется при изменении состояния проигрывания.
-    private val _track = MutableLiveData<TrackUi>(initTrack)
-    val track: LiveData<TrackUi> get() = _track
 
     private var currentPosition: String = DEFAULT_CURRENT_POSITION
     private val _state: MutableLiveData<AudioPlayerUiState> =
@@ -53,7 +49,7 @@ class AudioPlayerViewModel(
 
     init {
         audioPlayerInteractor.preparePlayer(
-            url = initTrack.previewUrl,
+            url = track.previewUrl,
             readyListener = {
                 _state.postValue(AudioPlayerUiState.Stopped(currentPosition))
             },

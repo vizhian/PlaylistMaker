@@ -60,7 +60,8 @@ class AudioPlayerActivity : AppCompatActivity() {
             viewModel.playback()
         }
 
-        viewModel.track.observe(this, ::initializeTrackElements)
+        initializeTrackElements(viewModel.track)
+
         viewModel.state.observe(this, ::renderState)
 
         viewModel.message.observe(this) {
