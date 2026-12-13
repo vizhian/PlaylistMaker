@@ -1,7 +1,7 @@
 package com.practicum.playlistmaker
 
 import android.app.Application
-import com.practicum.playlistmaker.di.Creator
+import com.practicum.playlistmaker.creator.Creator
 
 class MyApp : Application() {
     override fun onCreate() {
