@@ -1,12 +1,11 @@
 package com.practicum.playlistmaker.core.data
 
-import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import androidx.core.content.edit
 
-class SharedPreferencesImpl(context: Context, prefsName: String) : StorageClientBoolean,
+class SharedPreferencesImpl(private val sharedPreferences: SharedPreferences) : StorageClientBoolean,
     StorageClientString {
-    private val sharedPreferences = context.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
 
     override fun getBoolean(key: String): Boolean {
         try {

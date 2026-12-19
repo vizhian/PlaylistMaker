@@ -1,18 +1,12 @@
 package com.practicum.playlistmaker.settings.ui
 
-import android.app.Application
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import com.practicum.playlistmaker.core.domain.DarkThemeInteractor
 import com.practicum.playlistmaker.core.ui.SingleLiveEvent
-import com.practicum.playlistmaker.creator.ThemeApplier
+import com.practicum.playlistmaker.core.ui.ThemeApplier
 import com.practicum.playlistmaker.sharing.domain.SharingInteractor
-import com.practicum.playlistmaker.R
 
 class SettingsViewModel(
     private val sharingInteractor: SharingInteractor,
@@ -20,22 +14,6 @@ class SettingsViewModel(
     private val themeApplier: ThemeApplier,
     private val errorText: String
 ) : ViewModel() {
-    companion object {
-        fun getFactory(
-            sharingInteractor: SharingInteractor,
-            darkThemeInteractor: DarkThemeInteractor,
-            themeApplier: ThemeApplier
-        ): ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                SettingsViewModel(
-                    sharingInteractor,
-                    darkThemeInteractor,
-                    themeApplier,
-                    (this[APPLICATION_KEY] as Application).getString(R.string.error_start_activity)
-                )
-            }
-        }
-    }
 
     private val _themeSwitcherIsChecked =
         MutableLiveData(darkThemeInteractor.getDarkTheme())

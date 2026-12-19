@@ -1,4 +1,4 @@
-package com.practicum.playlistmaker.creator
+package com.practicum.playlistmaker.core.ui
 
 import androidx.appcompat.app.AppCompatDelegate
 

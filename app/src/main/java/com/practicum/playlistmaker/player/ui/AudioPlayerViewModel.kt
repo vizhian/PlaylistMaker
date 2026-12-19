@@ -3,9 +3,6 @@ package com.practicum.playlistmaker.player.ui
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.viewModelScope
 import com.practicum.playlistmaker.core.ui.SingleLiveEvent
 import com.practicum.playlistmaker.core.ui.TrackUi
@@ -27,14 +24,6 @@ class AudioPlayerViewModel(
     companion object {
         private val DELAY_UPDATE_CURRENT_POSITION = 200.milliseconds
         private const val DEFAULT_CURRENT_POSITION = "00:00"
-        fun getFactory(
-            track: TrackUi,
-            audioPlayer: AudioPlayerInteractor
-        ): ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                AudioPlayerViewModel(track, audioPlayer)
-            }
-        }
     }
 
     private var currentPosition: String = DEFAULT_CURRENT_POSITION
