@@ -42,7 +42,7 @@ val dataModule = module {
 
     //player
     factory<AudioPlayer> { AudioPlayerImpl(get()) }
-    factory { MediaPlayer() }
+    single { MediaPlayer() }
 
     //search
     single<SearchTrackRepository> { SearchTrackRepositoryImpl(get()) }
@@ -70,5 +70,4 @@ val dataModule = module {
     single<ExternalNavigator> {
         ExternalNavigatorImpl(androidApplication())
     }
-
 }

@@ -12,6 +12,6 @@ class AudioPlayerInteractorImpl(val audioPlayer: AudioPlayer) : AudioPlayerInter
 
     override fun play() = audioPlayer.play()
     override fun pause() = audioPlayer.pause()
-    override fun releasePlayer() = audioPlayer.releasePlayer()
+    override fun resetPlayer() = audioPlayer.resetPlayer()
     override fun getCurrentPosition() = audioPlayer.getCurrentPosition()
 }

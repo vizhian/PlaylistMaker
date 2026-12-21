@@ -28,5 +28,4 @@ val uiModule = module {
         )
     }
     single { ThemeApplier() }
-
 }

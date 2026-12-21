@@ -79,7 +79,7 @@ class AudioPlayerViewModel(
     }
 
     override fun onCleared() {
-        audioPlayerInteractor.releasePlayer()
+        audioPlayerInteractor.resetPlayer()
     }
 
     fun startUpdateCurrentPosition() {

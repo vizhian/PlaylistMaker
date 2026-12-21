@@ -14,15 +14,15 @@ import org.koin.dsl.module
 
 val domainModule = module {
     //core
-    single<DarkThemeInteractor> { DarkThemeInteractorImpl(get()) }
+    factory<DarkThemeInteractor> { DarkThemeInteractorImpl(get()) }
 
     //player
     factory<AudioPlayerInteractor> { AudioPlayerInteractorImpl(get()) }
 
     //search
-    single<SearchTrackUseCase> { SearchTrackUseCaseImpl(get(), get()) }
-    single<SearchHistoryInteractor> { SearchHistoryInteractorImpl(get()) }
+    factory<SearchTrackUseCase> { SearchTrackUseCaseImpl(get(), get()) }
+    factory<SearchHistoryInteractor> { SearchHistoryInteractorImpl(get()) }
 
     //sharing
-    single<SharingInteractor> { SharingInteractorImpl(get()) }
+    factory<SharingInteractor> { SharingInteractorImpl(get()) }
 }
