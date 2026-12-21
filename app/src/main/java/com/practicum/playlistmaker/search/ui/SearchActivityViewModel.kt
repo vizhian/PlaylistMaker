@@ -3,10 +3,7 @@ package com.practicum.playlistmaker.search.ui
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
 import com.practicum.playlistmaker.core.ui.SingleLiveEvent
 import com.practicum.playlistmaker.search.domain.SearchHistoryInteractor
 import com.practicum.playlistmaker.search.domain.SearchTrackUseCase
@@ -24,17 +21,6 @@ class SearchActivityViewModel(
 ) : ViewModel() {
 
     companion object {
-        fun getFactory(
-            historyInteractor: SearchHistoryInteractor,
-            searchInteractor: SearchTrackUseCase
-        ): ViewModelProvider.Factory {
-            return viewModelFactory {
-                initializer {
-                    SearchActivityViewModel(historyInteractor, searchInteractor)
-                }
-            }
-        }
-
         private val DELAY_DEBOUNCE = 500.milliseconds
         private val CLICK_THROTTLE_MS  = 500.milliseconds
     }

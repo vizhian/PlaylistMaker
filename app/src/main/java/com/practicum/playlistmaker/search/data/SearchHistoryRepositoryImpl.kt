@@ -7,9 +7,11 @@ import com.practicum.playlistmaker.core.data.StorageClientString
 import com.practicum.playlistmaker.search.domain.SearchHistoryRepository
 import com.practicum.playlistmaker.core.domain.Track
 
-class SearchHistoryRepositoryImpl(private val storageClientString: StorageClientString) :
+class SearchHistoryRepositoryImpl(
+    private val storageClientString: StorageClientString,
+    val gson: Gson
+) :
     SearchHistoryRepository {
-    private val gson = Gson()
 
     companion object {
         private const val KEY_SEARCH_HISTORY = "history"

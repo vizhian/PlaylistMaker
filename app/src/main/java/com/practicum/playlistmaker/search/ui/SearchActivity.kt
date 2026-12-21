@@ -6,7 +6,6 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
@@ -16,19 +15,14 @@ import androidx.core.widget.addTextChangedListener
 import androidx.recyclerview.widget.ConcatAdapter
 import com.practicum.playlistmaker.R
 import com.practicum.playlistmaker.core.ui.TrackUi
-import com.practicum.playlistmaker.creator.Creator
 import com.practicum.playlistmaker.player.ui.AudioPlayerActivity
 import com.practicum.playlistmaker.core.ui.initializeToolbar
 import com.practicum.playlistmaker.databinding.ActivitySearchBinding
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SearchActivity : AppCompatActivity() {
 
-    private val viewModel: SearchActivityViewModel by viewModels {
-        SearchActivityViewModel.getFactory(
-            Creator.searchHistoryInteractor,
-            Creator.searchTrackUseCase
-        )
-    }
+    private val viewModel: SearchActivityViewModel by viewModel()
     private lateinit var trackAdapter: TrackAdapter
     private lateinit var clearButtonAdapter: ClearButtonAdapter
 

@@ -6,7 +6,6 @@ import android.view.View
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.os.BundleCompat
 import androidx.core.view.ViewCompat
@@ -14,20 +13,17 @@ import androidx.core.view.WindowInsetsCompat
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.practicum.playlistmaker.R
-import com.practicum.playlistmaker.creator.Creator
 import com.practicum.playlistmaker.core.ui.TrackUi
 import com.practicum.playlistmaker.core.ui.initializeToolbar
 import com.practicum.playlistmaker.databinding.ActivityAudioPlayerBinding
+import org.koin.androidx.viewmodel.ext.android.viewModel
+import org.koin.core.parameter.parametersOf
 
 class AudioPlayerActivity : AppCompatActivity() {
-    private val viewModel: AudioPlayerViewModel by viewModels {
-        val track = intent.extras?.let {
+    private val viewModel: AudioPlayerViewModel by viewModel {
+        parametersOf(intent.extras?.let {
             BundleCompat.getParcelable(it, TrackUi.EXTRA_TRACK, TrackUi::class.java)
-        } ?: error("TrackUi is required")
-        AudioPlayerViewModel.getFactory(
-            track,
-            Creator.provideAudioPlayerInteractor()
-        )
+        } ?: error("TrackUi is required"))
     }
     private val dpRadiusTrackArt: RoundedCorners by lazy {
         RoundedCorners(

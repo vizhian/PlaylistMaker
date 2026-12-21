@@ -8,7 +8,7 @@ interface AudioPlayer {
     )
     fun play(): Boolean
     fun pause(): Boolean
-    fun releasePlayer()
+    fun resetPlayer()
     fun getCurrentPosition(): Int
 }
 

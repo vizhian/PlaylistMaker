@@ -4,38 +4,35 @@ import android.media.MediaPlayer
 import com.practicum.playlistmaker.player.domain.AudioPlayer
 
 class AudioPlayerImpl(private val player: MediaPlayer) : AudioPlayer {
-    private var state = State.DEFAULT
+    private var state = State.IDLE
 
     override fun preparePlayer(
         url: String,
         readyListener: () -> Unit,
         errorListener: (what: Int, extra: Int) -> Unit,
     ) {
-        if (state == State.RELEASED) return
-
+        resetPlayer()
+        state = State.PREPARING
         try {
             player.setDataSource(url)
         } catch (_: Exception) {
-            state = State.RELEASED
+            resetPlayer()
             errorListener(0, 0)
             return
         }
 
         player.setOnPreparedListener {
-            if (playerReleased()) return@setOnPreparedListener
             state = State.PREPARED
             readyListener()
         }
 
         player.setOnCompletionListener {
-            if (playerReleased()) return@setOnCompletionListener
             state = State.PREPARED
             readyListener()
         }
 
         player.setOnErrorListener { _, what, extra ->
-            if (playerReleased()) return@setOnErrorListener true
-            releasePlayer()
+            resetPlayer()
             errorListener(what, extra)
             return@setOnErrorListener true
         }
@@ -57,24 +54,22 @@ class AudioPlayerImpl(private val player: MediaPlayer) : AudioPlayer {
         return true
     }
 
-    override fun releasePlayer() {
-        if (state == State.RELEASED) return
-        state = State.RELEASED
-        player.release()
+    override fun resetPlayer() {
+        if (state == State.IDLE) return
+        state = State.IDLE
+        player.reset()
     }
 
     override fun getCurrentPosition(): Int {
-        if (state == State.RELEASED) return -1
+        if (state == State.IDLE || state == State.PREPARING) return -1
         return player.currentPosition
     }
 
-    private fun playerReleased(): Boolean = state == State.RELEASED
-
     private enum class State {
-        DEFAULT,
+        IDLE,
+        PREPARING,
         PREPARED,
         PLAYING,
-        PAUSED,
-        RELEASED
+        PAUSED
     }
 }
