@@ -94,7 +94,7 @@
 
     <LinearLayout
         android:id="@+id/search_place_holder"
-        android:layout_width="0dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/padding_horizontal"
         android:orientation="vertical"
@@ -103,19 +103,12 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/search_bar"
         app:layout_constraintVertical_bias="0.3"
-        tools:visibility="gone">
+        tools:visibility="visible">
 
-        <ImageView
-            android:id="@+id/search_place_holder_ic"
-            style="@style/search_place_holder"
-            tools:ignore="ContentDescription"
-            tools:src="@drawable/ic_search_not_found" />
-
-        <TextView
-            android:id="@+id/search_place_holder_text"
-            style="@style/search_place_holder"
-            android:layout_marginTop="16dp"
-            tools:text="Ничего не нашлось" />
+        <include
+            android:id="@+id/place_holder_icon_text"
+            layout="@layout/place_holder_icon_text"
+            />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/search_place_holder_update_button"

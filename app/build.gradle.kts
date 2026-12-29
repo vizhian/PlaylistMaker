@@ -57,4 +57,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.livedata)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.koin.android)
+    implementation(libs.androidx.fragment.ktx) // фрагменты
+    implementation(libs.androidx.viewpager2)
 }

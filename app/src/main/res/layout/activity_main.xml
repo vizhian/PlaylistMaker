@@ -27,19 +27,19 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/main_button_search"
-            style="@style/MainMenuButtonStyle"
+            style="@style/main_menu_button_style"
             android:text="@string/search"
             app:icon="@drawable/ic_search" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/main_button_media_library"
-            style="@style/MainMenuButtonStyle"
+            style="@style/main_menu_button_style"
             android:text="@string/media_library"
             app:icon="@drawable/ic_media_library" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/main_button_settings"
-            style="@style/MainMenuButtonStyle"
+            style="@style/main_menu_button_style"
             android:text="@string/settings"
             app:icon="@drawable/ic_settings" />
     </LinearLayout>

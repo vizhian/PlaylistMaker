@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Стиль для кнопок главного экрана -->
-    <style name="MainMenuButtonStyle" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+    <style name="main_menu_button_style" parent="Widget.MaterialComponents.Button.UnelevatedButton">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">@dimen/main_menu_layout_height</item>
         <item name="android:layout_marginVertical">@dimen/main_menu_layout_marginVertical</item>
@@ -20,7 +20,7 @@
     </style>
 
     <!-- Стиль для кнопок экранов меню -->
-    <style name="MenuButtonStyle">
+    <style name="menu_button_style">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">@dimen/menu_button_layout_height</item>
         <item name="android:elevation">@dimen/menu_button_elevation</item>
@@ -45,8 +45,8 @@
         <item name="android:paddingHorizontal">@dimen/padding_horizontal</item>
     </style>
 
-    <!-- Стиль плейсхолдера экрана поиска -->
-    <style name="search_place_holder">
+    <!-- Стиль плейсхолдера -->
+    <style name="place_holder_icon_text">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_gravity">center_horizontal</item>
@@ -92,6 +92,13 @@
         <item name="android:maxLines">1</item>
         <item name="layout_constrainedWidth">true</item>
         <item name="android:layout_marginEnd">@dimen/medium_margin</item>
+    </style>
+
+    <style name="CustomTabTextAppearance" parent="TextAppearance.Design.Tab">
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">@dimen/text_sm</item>
+        <item name="android:textFontWeight">500</item>
     </style>
 
 </resources>

@@ -50,7 +50,11 @@ class AudioPlayerActivity : AppCompatActivity() {
             insets
         }
 
-        initializeToolbar(R.string.empty_string)
+        initializeToolbar(
+            R.string.empty_string,
+            binding.audioPlayerHead.toolbarButtonArrowBack,
+            binding.audioPlayerHead.toolbarText
+        )
 
         binding.playButton.setOnClickListener {
             viewModel.playback()
