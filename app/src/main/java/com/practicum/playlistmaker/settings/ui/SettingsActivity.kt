@@ -26,7 +26,11 @@ class SettingsActivity : AppCompatActivity() {
             insets
         }
 
-        initializeToolbar(R.string.settings)
+        initializeToolbar(
+            R.string.settings,
+            binding.settingsHead.toolbarButtonArrowBack,
+            binding.settingsHead.toolbarText
+        )
 
         binding.settingsButtonShareApp.setOnClickListener {
             viewModel.shareLinkApp()

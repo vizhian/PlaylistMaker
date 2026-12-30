@@ -15,6 +15,7 @@ import androidx.core.widget.addTextChangedListener
 import androidx.recyclerview.widget.ConcatAdapter
 import com.practicum.playlistmaker.R
 import com.practicum.playlistmaker.core.ui.TrackUi
+import com.practicum.playlistmaker.core.ui.initializePlaceHolderIconText
 import com.practicum.playlistmaker.player.ui.AudioPlayerActivity
 import com.practicum.playlistmaker.core.ui.initializeToolbar
 import com.practicum.playlistmaker.databinding.ActivitySearchBinding
@@ -39,7 +40,11 @@ class SearchActivity : AppCompatActivity() {
             insets
         }
 
-        initializeToolbar(R.string.search)
+        initializeToolbar(
+            R.string.search,
+            binding.searchHead.toolbarButtonArrowBack,
+            binding.searchHead.toolbarText
+        )
         initializeViews()
 
         viewModel.openTrack.observe(this) {
@@ -151,9 +156,11 @@ class SearchActivity : AppCompatActivity() {
     private fun showPlaceHolder(
         @DrawableRes iconId: Int, @StringRes textId: Int, visibleButton: Boolean = false
     ) {
+        initializePlaceHolderIconText(
+            binding.placeHolderIconText.ic, binding.placeHolderIconText.text,
+            iconId, textId
+        )
         binding.searchPlaceHolder.visibility = View.VISIBLE
-        binding.searchPlaceHolderIc.setImageResource(iconId)
-        binding.searchPlaceHolderText.text = getString(textId)
         binding.searchPlaceHolderUpdateButton.visibility =
             if (visibleButton) View.VISIBLE else View.INVISIBLE
     }

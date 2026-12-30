@@ -23,19 +23,19 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/settings_button_share_app"
-            style="@style/MenuButtonStyle"
+            style="@style/menu_button_style"
             android:text="@string/share_app"
             app:icon="@drawable/ic_share" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/settings_button_write_to_support"
-            style="@style/MenuButtonStyle"
+            style="@style/menu_button_style"
             android:text="@string/write_to_support"
             app:icon="@drawable/ic_support" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/settings_button_user_agreement"
-            style="@style/MenuButtonStyle"
+            style="@style/menu_button_style"
             android:text="@string/user_agreement"
             app:icon="@drawable/ic_arrow_forward" />
     </LinearLayout>
