@@ -4,28 +4,32 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.Group
         android:id="@+id/search_place_holder"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/padding_horizontal"
-        android:orientation="vertical"
+        app:constraint_referenced_ids="playlists_place_holder_new_button, place_holder_icon_text" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/playlists_place_holder_new_button"
+        style="@style/oval_button"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="46dp"
+        android:text="@string/new_playlist"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <include
+        android:id="@+id/place_holder_icon_text"
+        layout="@layout/place_holder_icon_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.3">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/playlists_place_holder_new_button"
-            style="@style/oval_button"
-            android:layout_gravity="center_horizontal"
-            android:text="@string/new_playlist"
-            android:layout_marginBottom="46dp"/>
-
-        <include
-            android:id="@+id/place_holder_icon_text"
-            layout="@layout/place_holder_icon_text" />
-    </LinearLayout>
+        app:layout_constraintVertical_bias="0.2" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
